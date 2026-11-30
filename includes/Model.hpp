@@ -31,6 +31,8 @@ struct Vertex
     Vec3 specular;
 
     float shininess;
+
+    Vec3 faceColor;
 };
 
 static_assert(std::is_standard_layout_v<Vec3>,
@@ -132,7 +134,7 @@ class Model
 
         unsigned int findMaterial(const std::string &name) const;
         unsigned int addMaterial(const Material& material);
-
+        static Vec3 generateFaceColor(unsigned int faceNumber);
 
     public:
         Model();

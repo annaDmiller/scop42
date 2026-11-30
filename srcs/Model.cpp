@@ -13,6 +13,7 @@ Model::Model()
     : _vao(0), _vbo(0), _loaded(false), _uploaded(false)
 {
     clearCPUData();
+    addMaterial(Material());
 }
 
 Model::Model(const std::string& pathToFile)
@@ -39,8 +40,7 @@ void Model::clearCPUData()
     _materialLookup.clear();
     _vertices.clear();
 
-    Material defaultMaterial;
-    addMaterial(defaultMaterial);
+    addMaterial(Material());
 
     _loaded = false;
     _currMat.clear();
@@ -605,12 +605,11 @@ bool Model::buildRenderData()
 
 bool Model::appendFaceTriangles(const Face& face, unsigned int faceNumber)
 {
-    const unsigned int materialIndex = face.matIndex;
+    unsigned int materialIndex = face.matIndex;
     if (!face.matName.empty() && _materialLookup.find(face.matName) == _materialLookup.end())
     {
-        //Using the default material
-        //Create default material and add it to the material
-        std::cerr << "The material for the face " + numberToString(faceNumber) + " not found. Using the default material: " << std::endl;
+        materialIndex = 0;
+        std::cerr << "The material for the face " + std::to_string(faceNumber) + " not found. Using the default material: " << std::endl;
     }
 
     for (std::size_t ind = 1; ind + 1 < face.vertices.size(); ind++)
@@ -677,9 +676,16 @@ bool Model::appendTriangle(const FaceVertex& a, const FaceVertex& b, const FaceV
         }
 
         vertex.ambient = material.getAmbient();
-        vertex.diffuse = material.getDiffuse();
+
+        if (materialIndex == 0)
+            vertex.diffuse = generateFaceColor(faceNumber);
+        else
+            vertex.diffuse = material.getDiffuse();
+
         vertex.specular = material.getSpecular();
         vertex.shininess = material.getShininess();
+
+        vertex.faceColor = generateFaceColor(faceNumber);
 
         _vertices.push_back(vertex);
     }
@@ -828,6 +834,27 @@ unsigned int Model::addMaterial(const Material& material)
     _materials.push_back(material);
     _materialLookup[material.getName()] = index;
     return index;
+}
+
+Vec3 Model::generateFaceColor(unsigned int faceNumber)
+{
+    static const float shades[] = {
+        0.45f,
+        0.60f,
+        0.75f,
+        0.50f,
+        0.80f,
+        0.65f,
+        0.55f,
+        0.70f
+    };
+
+    constexpr std::size_t count =
+        sizeof(shades) / sizeof(shades[0]);
+
+    const float grey = shades[faceNumber % count];
+
+    return Vec3(grey, grey, grey);
 }
 
 Vec3 Model::faceNormal(const Vec3& a, const Vec3& b, const Vec3& c)
