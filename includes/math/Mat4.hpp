@@ -12,7 +12,7 @@ class Mat4
     public:
     Mat4();
     Mat4(const Mat4& other);
-    ~Mat4();
+    ~Mat4() = default;
 
     float& at(int row, int col);
     float at(int row, int col) const;

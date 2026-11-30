@@ -7,15 +7,15 @@
 class Vec3
 {
     private:
-        float x;
-        float y;
-        float z;
+        float x = 0.0f;
+        float y = 0.0f;
+        float z = 0.0f;
 
     public:
-        Vec3();
+        Vec3() = default;
+        ~Vec3() = default;
         Vec3(float xValue, float yValue, float zValue);
         Vec3(const Vec3& other);
-        ~Vec3();
 
         Vec3 operator=(const Vec3& other);
         Vec3 operator+(const Vec3& other) const;

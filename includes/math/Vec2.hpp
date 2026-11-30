@@ -7,14 +7,14 @@
 class Vec2
 {
     private:
-        float x;
-        float y;
+        float x = 0.0f;
+        float y = 0.0f;
 
     public:
-        Vec2();
+        Vec2() = default;
+        ~Vec2() = default;
         Vec2(float xValue, float yValue);
         Vec2(const Vec2& other);
-        ~Vec2();
     
         float getX() const;
         float getY() const;

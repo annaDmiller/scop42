@@ -1,17 +1,11 @@
 #include <Vec3.hpp>
 
-Vec3::Vec3() : x(0.0f), y(0.0f), z(0.0f)
-{ }
-
 Vec3::Vec3(float xValue, float yValue, float zValue)
     : x(xValue), y(yValue), z(zValue)
 { }
 
 Vec3::Vec3(const Vec3& other)
     : x(other.x), y(other.y), z(other.z)
-{ }
-
-Vec3::~Vec3()
 { }
 
 Vec3 Vec3::operator=(const Vec3& other)

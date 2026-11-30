@@ -18,9 +18,6 @@ Mat4::Mat4(const Mat4& other)
         data[ind] = other.data[ind];
 }
 
-Mat4::~Mat4()
-{ }
-
 Mat4 Mat4::identity()
 {
     Mat4 result;

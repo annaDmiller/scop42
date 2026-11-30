@@ -10,10 +10,12 @@
 class Shader
 {
     private:
-        GLuint _id;
+        GLuint _id = 0;
 
     public:
+        Shader() = default;
         Shader(const char* vertexPath, const char* fragmentPath, bool& isSucc);
+        Shader(const Shader& other) = delete;
         ~Shader();
 
         void use();

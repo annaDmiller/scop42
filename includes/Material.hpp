@@ -20,7 +20,7 @@ class Material
 
     public:
         Material() = default;
-        ~Material();
+        ~Material() = default;
 
         bool parseMTLProperty(const std::string& type, std::stringstream& stream,
                              std::string& errMsg);
