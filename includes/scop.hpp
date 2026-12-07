@@ -45,4 +45,10 @@ typedef struct  s_all
 
 bool validateOBJFile(const char* filename);
 
+void initRenderingSettings();
+void runProgram(t_all& allStruct);
+void processInput(Window* window);
+
+void clearAll(t_all& allStruct);
+
 #endif

@@ -96,3 +96,38 @@ bool validateOBJFile(const char* filename)
     return true;
 }
 
+void initRenderingSettings()
+{
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    glDepthMask(GL_TRUE);
+
+    // Anti-aliasing
+    glEnable(GL_MULTISAMPLE);
+
+    glFrontFace(GL_CCW);
+    glDisable(GL_CULL_FACE);
+
+    // Render filled polygons
+    glPolygonMode(
+        GL_FRONT_AND_BACK,
+        GL_FILL
+    );
+
+    // Disable transparency blending
+    glDisable(GL_BLEND);
+
+    // Background colour
+    glClearColor(
+        0.08f,
+        0.08f,
+        0.10f,
+        1.0f
+    );
+}
+
+void processInput(Window* window)
+{
+    if (glfwGetKey(window->getWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
+        window->requestClose();
+}

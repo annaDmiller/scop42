@@ -87,11 +87,52 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    // init rendering settings
-    
-    // run the window and inner processes
-
-    // clear the all data
+    initRenderingSettings();
+    runProgram(all);
+    clearAll(all);
 
     return 0;
+}
+
+void runProgram(t_all& allStruct)
+{
+    double lastFrameTime = glfwGetTime();
+
+    while (!allStruct.window->shouldClose())
+    {
+        double currentFrameTime = glfwGetTime();
+        float deltaTime = static_cast<float>(currentFrameTime - lastFrameTime);
+        lastFrameTime = currentFrameTime;
+
+        allStruct.window->pollEvents();
+        processInput(allStruct.window);
+
+        // TODO: model rotation
+        // TODO: model translation
+        // TODO: texture transition
+
+        if (allStruct.window->getWidth() == 0
+            || allStruct.window->getHeight() == 0)
+        {
+            glfwWaitEvents();
+            lastFrameTime = glfwGetTime();
+            continue ;
+        }
+
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        
+        // TODO: activate shader program
+
+        // TODO: update uniforms - matrixes, lightning, texture
+
+        // allStruct.texture->bind(0);
+        // allStruct.objModel->draw();
+
+        allStruct.window->swapBuffers();
+    }
+}
+
+void clearAll(t_all& allStruct)
+{
+
 }
