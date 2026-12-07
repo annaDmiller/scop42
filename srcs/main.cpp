@@ -67,7 +67,25 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    // upload texture
+    all.texture = new Texture();
+    if (!all.texture)
+    {
+        std::cerr << "ERROR: impossible to allocate memory for Texture." << std::endl;
+        delete all.objModel;
+        delete all.prog;
+        delete all.window;
+        return 1;
+    }
+
+    if (!all.texture->load("textures/kitten.ppm"))
+    {
+        std::cerr << all.texture->getError() << std::endl;
+        delete all.texture;
+        delete all.objModel;
+        delete all.prog;
+        delete all.window;
+        return 1;
+    }
 
     // init rendering settings
     
