@@ -39,11 +39,11 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    std::string err;
-    if (!all.window->create(WIDTH, HEIGHT, all.objModel->getObjName(), err))
+    if (!all.window->create(WIDTH, HEIGHT, all.objModel->getObjName()))
     {
-        std::cerr << "ERROR: WINDOW: " << err << std::endl;
+        std::cerr << "ERROR: WINDOW: " << all.window->getError() << std::endl;
         delete all.objModel;
+        delete all.window;
         return 1;
     }
 
